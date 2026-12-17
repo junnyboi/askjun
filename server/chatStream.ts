@@ -9,6 +9,7 @@ import { ENV } from "./_core/env";
 import { getRelevantContext } from "./knowledge/router";
 import { getClientIp } from "./_core/clientIp";
 import { parseChatMessages } from "./chatMessages";
+import { fetchWithModelFallback } from "./chatModels";
 import { allowModelCall, allowVisitorQuestion, RATE_LIMIT_MESSAGE } from "./chatRateLimit";
 
 const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
@@ -178,51 +179,21 @@ async function handleChatStream(req: Request, res: Response) {
     : "https://api.openai.com/v1/chat/completions";
 
   const chatMessages = [
-    { role: "system", content: retrieval.content },
+    { role: "system" as const, content: retrieval.content },
     ...messages.slice(-5),
   ];
 
-  // Model fallback chain: gpt-4.1-mini → gpt-4o-mini → deepseek-chat
-  const MODEL_FALLBACK_CHAIN = ["gpt-4.1-mini", "gpt-4o-mini", "deepseek-chat"];
-
-  let llmResponse: globalThis.Response | null = null;
-  let usedModel = MODEL_FALLBACK_CHAIN[0];
-
   try {
-    for (const model of MODEL_FALLBACK_CHAIN) {
-      try {
-        const response = await fetch(llmUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${ENV.llmApiKey}`,
-          },
-          body: JSON.stringify({
-            model,
-            messages: chatMessages,
-            max_tokens: 1024,
-            temperature: 0.7,
-            stream: true,
-          }),
-        });
+    const llmResult = await fetchWithModelFallback(llmUrl, ENV.llmApiKey, chatMessages, {
+      stream: true,
+      logPrefix: "[ChatStream]",
+    });
 
-        if (response.ok && response.body) {
-          llmResponse = response;
-          usedModel = model;
-          console.log(`[ChatStream] Using model: ${model}`);
-          break;
-        } else {
-          console.warn(`[ChatStream] Model ${model} failed (${response.status}), trying next...`);
-        }
-      } catch (err) {
-        console.warn(`[ChatStream] Model ${model} error:`, err);
-      }
-    }
-
-    if (!llmResponse || !llmResponse.body) {
+    if (!llmResult || !llmResult.response.body) {
       res.json({ type: "error", content: "I'm having trouble connecting right now. Please try again." });
       return;
     }
+    const streamBody = llmResult.response.body;
 
     // Set SSE headers
     res.setHeader("Content-Type", "text/event-stream");
@@ -237,7 +208,7 @@ async function handleChatStream(req: Request, res: Response) {
     let fullContent = "";
 
     // Parse the SSE stream from OpenAI
-    const reader = llmResponse.body.getReader();
+    const reader = streamBody.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
 

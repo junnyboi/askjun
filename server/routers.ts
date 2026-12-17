@@ -5,6 +5,7 @@ import { z } from "zod";
 import { ENV } from "./_core/env";
 import { getClientIp } from "./_core/clientIp";
 import { parseChatMessages } from "./chatMessages";
+import { fetchWithModelFallback } from "./chatModels";
 import { allowModelCall, allowVisitorQuestion, RATE_LIMIT_MESSAGE } from "./chatRateLimit";
 import { getRelevantContext, type RetrievalResult } from "./knowledge/router";
 import { getDb } from "./db";
@@ -197,38 +198,12 @@ export const appRouter = router({
             ...messages.slice(-5),
           ];
 
-          // Model fallback chain: gpt-4.1-mini → gpt-4o-mini → deepseek-chat
-          const MODEL_CHAIN = ["gpt-4.1-mini", "gpt-4o-mini", "deepseek-chat"];
-          let response: globalThis.Response | null = null;
+          const llmResult = await fetchWithModelFallback(llmUrl, ENV.llmApiKey, chatMessages, {
+            stream: false,
+            logPrefix: "[Chat]",
+          });
 
-          for (const model of MODEL_CHAIN) {
-            try {
-              const r = await fetch(llmUrl, {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization: `Bearer ${ENV.llmApiKey}`,
-                },
-                body: JSON.stringify({
-                  model,
-                  messages: chatMessages,
-                  max_tokens: 1024,
-                  temperature: 0.7,
-                }),
-              });
-              if (r.ok) {
-                response = r;
-                console.log(`[Chat] Using model: ${model}`);
-                break;
-              } else {
-                console.warn(`[Chat] Model ${model} failed (${r.status}), trying next...`);
-              }
-            } catch (err) {
-              console.warn(`[Chat] Model ${model} error:`, err);
-            }
-          }
-
-          if (!response) {
+          if (!llmResult) {
             return {
               content: "I'm having trouble connecting right now. Please try again in a moment, or reach Jun directly at **boh.ze.jun@gmail.com**.",
               rateLimited: false,
@@ -236,7 +211,7 @@ export const appRouter = router({
             };
           }
 
-          const data = (await response.json()) as {
+          const data = (await llmResult.response.json()) as {
             choices: Array<{
               message: { content: string };
             }>;

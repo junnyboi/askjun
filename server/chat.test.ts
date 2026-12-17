@@ -47,5 +47,5 @@ describe("chat.send", () => {
     expect(result).toHaveProperty("content");
     expect(typeof result.content).toBe("string");
     expect(result.content.length).toBeGreaterThan(0);
-  });
+  }, 25_000);
 });

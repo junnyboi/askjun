@@ -22,6 +22,7 @@ A single Node.js process (Express 4 + tRPC 11) serves both the React 19 SPA and 
 |-------|-----------|
 | Frontend | React 19, TypeScript, Tailwind CSS 4, Framer Motion, Wouter, Streamdown |
 | Backend | Express 4 (`/api/chat/stream` SSE), tRPC 11 (`chat`, `track`, `admin`), Drizzle ORM |
+| LLM Chain | `gpt-6-luna` → `gpt-6.1-sol` → `gemini-3.8-flash` (`server/chatModels.ts`, per-family parameters + timeout failover) |
 | Knowledge & RAG | Hybrid keyword router + `server/knowledge/*.md` (21 files copied into `dist/knowledge/` at build time) |
 | Database | MySQL / TiDB |
 | Testing | Vitest (33 server unit tests) + Playwright Python E2E suite (`tests/e2e/`, 78 tests across Chromium, WebKit & Firefox) |

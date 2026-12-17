@@ -339,3 +339,4 @@ Source: Jun_Boh_CV_20261218.html / Jun_Boh_CV_20261218.pdf (Fullstack AI Agent E
 - [x] Updated PROFILE, EXPERIENCES (6 roles), SKILLS (3 CV pillars, 32 skills), AWARDS, TALKS, HIGHLIGHTS, Portfolio.tsx, ChatSkillsChart.tsx, followUps.ts, and index.html SEO/JSON-LD metadata
 - [x] Updated all knowledge base Markdown files (server/knowledge/*.md) with bumped content_hash values, plus keywordRouter.ts, chatEngine.ts, and server guardrail context signals/replacements
 - [x] Updated unit tests and E2E assertions to verify the new Fullstack AI Agent Engineer title, 1-page CV, Cue/Jev/3D facts, and three-pillar skills taxonomy
+- [x] Switched LLM fallback chain in server/chatModels.ts (shared by chatStream.ts and routers.ts) from unmapped gpt-4.1-mini/gpt-4o-mini/deepseek-chat to active catalog chain gpt-6-luna -> gpt-6.1-sol -> gemini-3.8-flash with per-family parameters and connect-timeout failover (18 Dec 2026)
