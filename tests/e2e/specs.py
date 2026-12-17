@@ -23,7 +23,7 @@ LONG = "\n\n".join(f"Paragraph {i}: " + "Jun built payment systems at scale. " *
 QUESTION = "What did he build at Instawork?"
 
 EMPLOYER_WORD = {
-    "Meta (Manus AI)": "Meta", "Instawork": "Instawork", "HoYoverse": "HoYoverse",
+    "Meta / Manus AI": "Meta", "Instawork": "Instawork", "HoYoverse": "HoYoverse",
     "TikTok, ByteDance": "TikTok", "Bank of Singapore": "Bank of Singapore", "DBS Bank": "DBS",
 }
 
@@ -64,7 +64,7 @@ def h01(t):
     t.home()
     p = t.page
     check(p.locator("aside h1").inner_text() == "Jun Boh", "dossier name missing")
-    check("Senior Frontend / Full Stack Software Engineer" in p.locator("aside").inner_text(), "dossier title missing")
+    check("Fullstack AI Agent Engineer" in p.locator("aside").inner_text(), "dossier title missing")
     check(p.locator('aside button[aria-label$="Ask about this"]').count() == 4, "expected 4 metric tiles in the dossier")
     check(p.locator('aside button[aria-label$="Ask about this role"]').count() == 6, "expected 6 employers in the dossier")
     check(p.get_by_role("heading", name="Ask anything about Jun.").is_visible(), "headline missing")
@@ -450,9 +450,9 @@ def c12(t):
 def _cards(t):
     t.home()
     cases = [
-        ("✦ Career timeline", "Career Timeline", ["Meta (Manus AI)", "DBS Bank", "Current"]),
-        ("✦ Tech stack", "Tech Stack", ["TypeScript", "Payment Systems"]),
-        ("✦ Key metrics", "Key Metrics & Impact", ["~$57M", "50+"]),
+        ("✦ Career timeline", "Career Timeline", ["Meta / Manus AI", "DBS Bank", "Current"]),
+        ("✦ Tech stack", "Tech Stack", ["TypeScript", "LLM Agent Runtimes", "Forward Deployed Engineering"]),
+        ("✦ Key metrics", "Key Metrics & Impact", ["~$57M", "~4,000"]),
         ("✦ Education", "Education", ["National University of Singapore", "Eindhoven"]),
     ]
     for chip, title, needles in cases:
@@ -482,12 +482,12 @@ test("C14", "Phone: the four ✦ answer cards fit the screen", viewport="phone")
 @test("C15", "When the server replaces an answer, the corrected text shows with Download CV and Portfolio buttons")
 def c15(t):
     t.home()
-    correction = "Jun is currently a **Senior Frontend Software Engineer at Meta (Manus AI)** in Singapore."
+    correction = "Jun is currently a **Fullstack AI Agent Engineer at Meta / Manus AI** in Singapore."
     t.mock({"sse": [{"type": "meta", "retrievalType": "semantic"}, {"type": "token", "content": "Jun worked at Shopee as"},
                     {"type": "replace", "content": correction}, {"type": "done", "fullContent": correction}]})
     t.ask("Did he work at Shopee?")
     body = answer_body(t)
-    check("Shopee" not in body and "Meta (Manus AI)" in body, f"replacement not applied: {body!r}")
+    check("Shopee" not in body and "Meta / Manus AI" in body, f"replacement not applied: {body!r}")
     last = t.last_answer()
     check(last.locator('a[href="/assets/JunBoh-CV-2026.pdf"]').count() == 1, "Download CV button missing after replacement")
     check(last.locator('a[href="/portfolio"]', has_text="Portfolio").count() == 1, "Portfolio button missing after replacement")
@@ -565,12 +565,12 @@ def c20(t):
     check(not re.search(r"FAANG|calibrated|total package|equity", body), f"offline salary answer speculates about pay: {body[:220]!r}")
     t.ask("What is his tech stack?", timeout=20)
     body = answer_body(t)
-    stale = [w for w in ("Framer Motion", "Webpack", "Kafka", "Spring Boot", "Node.js", "Golang") if w in body]
+    stale = [w for w in ("Framer Motion", "Webpack") if w in body]
     check(not stale, f"offline tech stack lists skills that are not on the CV skills list: {stale}")
-    check("TypeScript" in body, "offline tech stack answer does not list the CV skills")
+    check("TypeScript" in body and "LLM Agent Runtimes" in body, "offline tech stack answer does not list the CV skills")
     t.ask("Tell me about his work at Meta", timeout=20)
     body = answer_body(t)
-    check("Senior Frontend Software Engineer at Meta" in body, f"offline Meta answer missing the current role: {body[:140]!r}")
+    check("Fullstack AI Agent Engineer at Meta / Manus AI" in body, f"offline Meta answer missing the current role: {body[:140]!r}")
     t.ask("Can I see his resume?", timeout=20)
     check(t.last_answer().locator('a[href="/assets/JunBoh-CV-2026.pdf"]').count() >= 1, "offline resume answer has no Download CV button")
     check(len(t.calls()) == 5, f"expected 5 attempts to reach the server, saw {len(t.calls())}")
@@ -733,7 +733,7 @@ def p01(t):
     }""")
     check(info["sections"] == ["experience", "skills", "projects", "gamedev", "side-projects", "education", "awards", "speaking", "contact"],
           f"sections: {info['sections']}")
-    for key, want in (("metrics", 4), ("roles", 6), ("skills", 19), ("featured", 6), ("education", 3), ("awards", 4), ("talks", 1), ("contact", 5)):
+    for key, want in (("metrics", 4), ("roles", 6), ("skills", 32), ("featured", 6), ("education", 3), ("awards", 4), ("talks", 1), ("contact", 5)):
         check(info[key] == want, f"{key}: expected {want}, found {info[key]}")
     check(info["expOpen"] and not info["gamedevOpen"] and not info["sideOpen"], f"default open state wrong: {info}")
     over = t.overflow()
@@ -751,16 +751,16 @@ def p02(t):
     p = _portfolio(t)
     first = p.locator("#experience ul").first
     check(first.locator("li").count() == 2, "first role should preview two bullets")
-    p.get_by_role("button", name="Show all 6").first.click()
-    poll(lambda: first.locator("li").count() == 6, message="Show all did not reveal six bullets")
+    p.get_by_role("button", name="Show all 4").first.click()
+    poll(lambda: first.locator("li").count() == 4, message="Show all did not reveal four bullets")
     p.get_by_role("button", name="Show less").click()
     poll(lambda: first.locator("li").count() == 2, message="Show less did not collapse")
-    check(p.locator("#experience button", has_text="Show all").count() == 5, "DBS has one bullet and should have no Show all")
+    check(p.locator("#experience button", has_text="Show all").count() == 2, "only Meta / Manus AI (4) and HoYoverse (3) have more than two bullets")
     header = p.locator("#skills > button")
     header.click()
     poll(lambda: header.get_attribute("aria-expanded") == "false" and p.locator("#skills span.rounded-md").count() == 0, message="Skills did not collapse")
     header.click()
-    poll(lambda: p.locator("#skills span.rounded-md").count() == 19, message="Skills did not expand")
+    poll(lambda: p.locator("#skills span.rounded-md").count() == 32, message="Skills did not expand")
 
 
 @test("P03", "The contents list opens a closed section, scrolls to it and marks it as current")
@@ -1218,7 +1218,7 @@ def r02(t):
     t.page.locator("main button:visible", has_text="What's his current role?").first.click()
     poll(lambda: len(t.msgs()) == 2, message="not sent")
     t.wait_idle(30)
-    check("Senior Frontend Software Engineer at Meta (Manus AI)" in answer_body(t), f"current role answer: {answer_body(t)[:160]!r}")
+    check("Fullstack AI Agent Engineer at Meta / Manus AI" in answer_body(t), f"current role answer: {answer_body(t)[:160]!r}")
     t.ask("Did he work at Shopee?", timeout=60)
     body = answer_body(t)
     check(not re.search(r"(worked|was|role) at Shopee", body) or re.search(r"not|never|no ", body, re.I), f"Shopee answer: {body[:200]!r}")
@@ -1244,7 +1244,7 @@ def r03(t):
                 text += json.loads(line[6:]).get("content", "")
     t.note(f"first word after {first:.1f}s, full answer after {time.time() - start:.1f}s")
     check(first is not None and first < 12, f"first word took {first}s")
-    check(re.search(r"Jun|his", text) and re.search(r"HoYoverse|TikTok|GDPR|payment", text), f"answer not about Jun: {text[:200]!r}")
+    check(re.search(r"Jun|his", text) and re.search(r"HoYoverse|TikTok|GDPR|payment|Cue|Jev|Manus|routing", text, re.I), f"answer not about Jun: {text[:200]!r}")
 
 
 # --------------------------------------------------------------------------- Static
@@ -1293,7 +1293,7 @@ def s02(t):
     real = _image_size(data)
     check(real == (w, h), f"declared share-card size {w}x{h} does not match the file {real}")
     check('rel="canonical" href="https://askjun.org"' in html, "canonical link missing")
-    check('"https://github.com/junnyboi"' in html and "Senior Frontend / Full Stack Software Engineer" in html, "structured data out of date")
+    check('"https://github.com/junnyboi"' in html and "Fullstack AI Agent Engineer" in html, "structured data out of date")
 
 
 def _image_size(data):

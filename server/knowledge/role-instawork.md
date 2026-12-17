@@ -1,14 +1,13 @@
 ---
 id: role-instawork
 title: Instawork Experience
-keywords: [instawork, staffing, marketplace, messaging, sendbird, django, booking, ratings]
+keywords: [instawork, staffing, marketplace, messaging, sendbird, hyperview, django, python, booking, bot, ratings, latency, n+1, enterprise]
 priority: medium
 tokens: 250
-content_hash: "d4e5f6a7"
-version: 1
+content_hash: "d4e5f6a8"
+version: 2
 ---
 
 ## Instawork — Senior Full Stack Software Engineer (Jul 2025 - Jan 2026, Singapore)
-- Delivered cross-platform features for partner web and Pro mobile (Hyperview) — messaging, AI-assisted shift booking, two-sided ratings, notifications — using React/TypeScript + Python Django
-- Extended Sendbird to auto-create multi-recruiter group channels; integrated messaging with AI booking bot to automate user booking flow
-- Built end-to-end post-gig ratings, boosting trial-shift rating completion by 20%; fixed a legacy N+1 path causing ~20s loads for large partners, cutting latency >90%; drove refactors/dependency upgrades (with Cursor AI)
+- Automated multi-recruiter partner communication and shift-booking workflows by extending Sendbird group channels and integrating an AI booking bot across partner web and Pro mobile (Hyperview) in React, TypeScript, and Python (Django).
+- Unblocked large enterprise partners experiencing ~20s page loads by resolving a legacy N+1 query bottleneck (cutting load latency >90%), and shipped end-to-end two-sided post-gig ratings that boosted trial-shift rating completion by 20%.

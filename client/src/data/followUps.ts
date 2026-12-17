@@ -5,17 +5,17 @@
 
 const FOLLOW_UP_MAP: Record<string, string[]> = {
   meta: [
-    "What tech stack does he use at Meta?",
-    "Tell me about his biggest technical challenge",
+    "Tell me about Jev and dynamic LLM routing",
+    "Tell me about Cue travel booking workflows",
     "✦ Career timeline",
   ],
   manus: [
-    "What specific features did he build?",
-    "What's his experience with AI agents?",
+    "Tell me about the AI game-dev and 3D vertical",
+    "Tell me about Jev and sub-agent orchestration",
     "Can I see his resume?",
   ],
   ai: [
-    "Tell me about his work at Meta/Manus",
+    "Tell me about his work at Meta / Manus AI",
     "What payment systems has he built?",
     "✦ Tech stack",
   ],
@@ -111,15 +111,15 @@ export function getFollowUps(lastQuery: string): string[] {
 // Reuse keyword mapping from chatEngine for consistency
 const KEYWORD_TO_TOPIC: Record<string, string[]> = {
   meta: ["meta", "facebook", "faang"],
-  manus: ["manus", "agent platform", "ai platform"],
-  ai: ["ai", "artificial intelligence", "machine learning", "agent", "llm"],
+  manus: ["manus", "cue", "jev", "3d", "rigging", "agent platform", "ai platform"],
+  ai: ["ai", "artificial intelligence", "machine learning", "agent", "llm", "routing", "sub-agent", "orchestration"],
   payment: ["payment", "transaction", "cashier", "fintech"],
   hoyo: ["hoyo", "hoyoverse", "mihoyo", "genshin", "honkai"],
   tiktok: ["tiktok", "bytedance"],
   gdpr: ["gdpr", "compliance", "data residency", "privacy"],
-  bank: ["bank", "dbs", "finance", "banking", "innovation"],
+  bank: ["bank", "dbs", "finance", "banking", "innovation", "pitchbook", "supersolver"],
   stack: ["stack", "tech", "technology", "tools", "framework", "skill"],
-  looking: ["looking", "opportunity", "new role", "why leave", "available", "hire"],
+  looking: ["looking", "opportunity", "new role", "why leave", "available", "hire", "forward deployed"],
   salary: ["salary", "compensation", "comp", "tc", "package"],
   challenge: ["challenge", "difficult", "hardest", "biggest", "achievement"],
   education: ["education", "university", "degree", "school"],

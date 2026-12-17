@@ -1,7 +1,7 @@
 /*
  * ============================================================================
- * askJun Portfolio Data — Glass Atelier Design
- * All professional content extracted from the latest CV (2026-04-28)
+ * askJun Portfolio Data
+ * All professional content aligned with the latest CV (2026-12-18)
  * ============================================================================
  */
 
@@ -19,7 +19,7 @@ export interface Experience {
 
 export interface Skill {
   name: string;
-  category: "language" | "framework" | "tool" | "domain";
+  category: "ai" | "fullstack" | "fde";
 }
 
 export interface Education {
@@ -30,11 +30,12 @@ export interface Education {
 
 export const PROFILE = {
   name: "Jun Boh",
+  fullName: "Boh Ze Jun",
   nickname: "Jun",
-  title: "Senior Frontend / Full Stack Software Engineer",
-  tagline: "Building AI-native interfaces & high-scale payment systems",
+  title: "Fullstack AI Agent Engineer",
+  tagline: "Production LLM Systems & Embedded Product Delivery",
   summary:
-    "Software Engineer who built AI agent conversation interfaces and collaboration tools at Meta (Manus AI), rebuilt the payment and accounts systems at HoYoverse to process ~USD $57m with ~70m downloads globally on the launch week of 2 new games. Led development of time sensitive features which saved TikTok millions of dollars in EU GDPR fines and also spearheaded an innovation project at Bank of Singapore, delivering $1.5m/annum in savings and estimated to help the sales team close deals 2x faster!",
+    "Fullstack AI Agent Engineer with 7+ years owning 0-to-1 delivery—embedding with business, product & partner teams to diagnose pain points, prototype UI/UX, and ship production systems across backend, web, mobile (iOS/Android), and LLM agent runtimes. At Meta / Manus AI, launched partner-integrated Cue travel bookings, own the AI game-dev & 3D vertical (~4,000 DAU), and built Jev intent classification, sub-agent orchestration & dynamic LLM routing. Outcomes: $1.5M/yr savings & est. 2x faster deal closes (Bank of Singapore, CEO Recognition award), EU GDPR compliance (TikTok, Employee Rockstar award), >90% latency cut (Instawork), & 50+ payment integrations at ~8M DAU (HoYoverse).",
   location: "Singapore",
   email: "boh.ze.jun@gmail.com",
   linkedin: "https://linkedin.com/in/junboh",
@@ -43,19 +44,17 @@ export const PROFILE = {
 
 export const EXPERIENCES: Experience[] = [
   {
-    company: "Meta (Manus AI)",
-    askPrompt: "Tell me about his work at Meta (Manus AI)",
-    role: "Senior Frontend Software Engineer",
+    company: "Meta / Manus AI",
+    askPrompt: "Tell me about his work at Meta / Manus AI",
+    role: "Fullstack AI Agent Engineer",
     location: "Singapore",
     period: "Feb 2026 — Present",
     color: "#1877F2",
     bullets: [
-      "Engineered the core frontend architecture for Manus's advanced AI agent platform, building complex, stateful user interfaces for real-time human-AI interaction using React and TypeScript",
-      "Developed the 'AI agent conversation' interface, implementing real-time streaming responses, context management, and interactive UI components enabling seamless multi-turn agent interactions",
-      "Spearheaded a new AI game development vertical, driving product strategy and building foundational tooling for AI-powered game creation workflows",
-      "Architected and shipped payment infrastructure features, enabling seamless billing and subscription management across the platform",
-      "Built and maintained web development capabilities for both PC and mobile platforms, ensuring responsive, performant experiences across all device types",
-      "Architected and shipped critical product features including scheduled task management, dynamic navigation systems, and document previewing; built real-time collaboration and sharing features enabling multi-user interaction with AI-generated artifacts",
+      "Partner-Integrated Workflows (Cue): Owned full-stack delivery through live launch of hotel, flight, train, and transfer booking workflows across backend, web, mobile (iOS/Android), and agent codebases—partnering with external travel providers to scope integrations, prototype conversational booking UX, and balance agent response speed against answer correctness and token usage.",
+      "0-to-1 Vertical Ownership (Game Dev & 3D): End-to-end platform owner for Manus AI's game-dev vertical—driving product strategy, UI/UX prototyping, and foundational tooling for AI game creation and 3D generation, rigging, and animation, simplifying the asset-to-game pipeline to reach ~4,000 average DAU with strong user adoption.",
+      "LLM Agent Runtime & Dynamic Routing: Engineered core agent runtime architecture—shipping prompt intent classification (Jev), coordinator and sub-agent (subtask) orchestration, and dynamic LLM model routing to production; classifies complex user requests (e.g., large-deal negotiations) and routes personal agents to stronger models, earning early global user feedback on task outcomes and cost savings.",
+      "Human-AI Product UI & Rollout: Architected stateful React/TypeScript interfaces across PC and mobile—shipping real-time streaming multi-turn chat, context/state management, scheduled tasks, document previews, multi-user artifact collaboration, and billing.",
     ],
   },
   {
@@ -66,9 +65,8 @@ export const EXPERIENCES: Experience[] = [
     period: "Jul 2025 — Jan 2026",
     color: "#6366F1",
     bullets: [
-      "Delivered cross-platform features for partner web and Pro mobile (Hyperview) — messaging, AI-assisted shift booking, two-sided ratings, notifications — using React/TypeScript + Python Django",
-      "Extended Sendbird to auto-create multi-recruiter group channels; integrated messaging with AI booking bot to automate user booking flow",
-      "Built end-to-end post-gig ratings, boosting trial-shift rating completion by 20%; fixed a legacy N+1 path causing ~20s loads for large partners, cutting latency >90%; drove refactors/dependency upgrades (with Cursor AI)",
+      "Automated multi-recruiter partner communication and shift-booking workflows by extending Sendbird group channels and integrating an AI booking bot across partner web and Pro mobile (Hyperview) in React, TypeScript, and Python (Django).",
+      "Unblocked large enterprise partners experiencing ~20s page loads by resolving a legacy N+1 query bottleneck (cutting load latency >90%), and shipped end-to-end two-sided post-gig ratings that boosted trial-shift rating completion by 20%.",
     ],
   },
   {
@@ -79,12 +77,9 @@ export const EXPERIENCES: Experience[] = [
     period: "Jul 2022 — Jul 2025",
     color: "#00C8FF",
     bullets: [
-      "Scaled account and payments frontends for 5 flagship titles (Genshin Impact, Honkai: Star Rail, etc.) across iOS, Android, PC, PS4/PS5, and Xbox",
-      "Delivered ultra-resilient auth flows handling ~15M sign-ups in 48h during launches, maintaining sub-second latency at global peak traffic",
-      "Built modular Vue JS + TypeScript UIs for web top-up and in-game cashier; integrated 50+ payment methods across 100+ countries; drove conversion and security with client-side validation, adaptive loading, and tokenization — supporting ~8M DAU and ≈ SGD 5M in daily transactions",
-      "Partnered with BE/SRE to cut FE live-ops incidents by 30% and improve reliability",
-      "Delivered internal ops/finance tools for live-ops management, visualizing data insights powering event strategies and report generation",
-      "Keynote speaker at SINFO 2024 tech conference in Lisbon, Portugal",
+      "Integrated 50+ payment providers across 100+ countries (Vue.js, TypeScript) for web top-up, in-game cashier, and auth flows across 5 flagship titles on mobile, PC, and consoles—supporting ~8M DAU, ~SGD 5M/day, ~15M 48h launch sign-ups, and ~USD $57M across ~70M launch-week downloads at sub-second latency.",
+      "Partnered with Backend/SRE and ops/finance stakeholders to cut frontend live-ops incidents by 30% and ship internal analytics dashboards powering global event strategy and automated reporting.",
+      "Keynote speaker at SINFO 2024 (Lisbon, Portugal) on global payment and frontend architecture serving ~8M DAU across 100+ countries.",
     ],
   },
   {
@@ -95,10 +90,8 @@ export const EXPERIENCES: Experience[] = [
     period: "Jun 2021 — Jul 2022",
     color: "#000000",
     bullets: [
-      "Spearheaded GDPR/data-residency compliance for payments: rebuilt and localized merchant/advertiser and admin portals using React JS, Node JS (BFF), and Golang; implemented data separation, consent, and audit logging; delivered within months under regulatory deadline, averting potential multi-million-euro fines",
-      "Implemented global payments infrastructure improving regional reliability and enabling EU/US operations without cross-border data flow",
-      "Collaborated with BE to design and build a reusable UI rendering system based on user-configurable API responses",
-      "Awarded the Employee Rockstar Award in 2021 and took part in the TikTok Employee Ambassador program",
+      "Delivered EU GDPR and data-residency compliance for payments under a hard regulatory deadline—rebuilding merchant, advertiser, and admin portals (React, Node.js BFF, Go) with data separation, consent, and audit logging, averting potential multi-million-euro fines.",
+      "Partnered closely with product and backend teams to design a reusable API-driven UI rendering framework (user-configurable responses) and regionalized payment flows enabling EU/US operations without cross-border data transfer (ByteDance Employee Rockstar Award, 2021).",
     ],
   },
   {
@@ -109,11 +102,8 @@ export const EXPERIENCES: Experience[] = [
     period: "Jul 2019 — Apr 2021",
     color: "#C41E3A",
     bullets: [
-      "Joined the Management Associate Program in 2019 and awarded the CEO Recognition Award in 2020",
-      "Engineered RM front-office web app using React JS, backed by Java Spring Boot microservices and Kafka; became a real-time replacement for the RM workbook, saving thousands of manhours every month",
-      "Prototyped a genetic-algorithm portfolio optimizer in Python which led to the formation of a team, SuperSolver, to build an in-house roboadvisory",
-      "Led 2 winning Innovation Challenge products end-to-end; built MVPs and launched an RM pitch tool projected to save 3,680 hours across 3 departments globally, delivering $1.5m/annum in savings and estimated to help the sales team close deals 2x faster",
-      "Developed a HR desktop app using Unity C# and React JS that consolidated and streamlined internal workflows, saving hundreds of manhours",
+      "Embedded Business Delivery (Pitchbook 4.0): Embedded directly with global Relationship Manager (RM) and sales teams to diagnose manual pitch pain points—scoping, prototyping MVPs, and launching 2 winning Innovation Challenge products saving 3,680 hours across 3 departments, delivering $1.5M/year, and estimated to help sales close deals 2x faster (CEO Recognition Award, 2020).",
+      "Legacy Replacement & 0-to-1 Prototyping: Replaced manually macro-generated monthly Excel RM workbooks with a real-time front-office platform (React, Java Spring Boot, Kafka) saving thousands of hours/month; prototyped a Python genetic-algorithm portfolio optimizer (SuperSolver) that secured backing to form an in-house robo-advisory team.",
     ],
   },
   {
@@ -124,35 +114,47 @@ export const EXPERIENCES: Experience[] = [
     period: "Aug 2018 — Dec 2018",
     color: "#E31837",
     bullets: [
-      "Design and implement complex network analysis of almost 6m client account relationships via graph theory, perform data mining, create dashboard visualisations and present insights on customer segmentation, identified KOL leads and helped to drive sales by at least 150%",
+      "Built graph-theory network analysis and data-mining dashboards across ~6M client account relationships to segment customers, present insights, and identify KOL leads—helping drive a 150%+ lift in targeted sales.",
     ],
   },
 ];
 
 export const SKILLS: Skill[] = [
-  // Languages
-  { name: "TypeScript", category: "language" },
-  { name: "JavaScript", category: "language" },
-  { name: "Python", category: "language" },
-  { name: "SQL", category: "language" },
-  // Frameworks
-  { name: "React", category: "framework" },
-  { name: "Vue.js", category: "framework" },
-  { name: "Django", category: "framework" },
-  { name: "Tailwind CSS", category: "framework" },
-  // Tools
-  { name: "Git", category: "tool" },
-  { name: "Docker", category: "tool" },
-  { name: "CI/CD", category: "tool" },
-  { name: "Shell", category: "tool" },
-  { name: "Browser Dev Tools", category: "tool" },
-  { name: "Postman", category: "tool" },
-  { name: "Fiddler", category: "tool" },
-  // Domains
-  { name: "AI Agent Interfaces", category: "domain" },
-  { name: "Payment Systems", category: "domain" },
-  { name: "High-Traffic Architecture", category: "domain" },
-  { name: "GDPR Compliance", category: "domain" },
+  // AI & LLM Agent Systems
+  { name: "LLM Agent Runtimes", category: "ai" },
+  { name: "Coordinator & Sub-Agent Orchestration", category: "ai" },
+  { name: "Prompt Intent Classification (Jev)", category: "ai" },
+  { name: "Dynamic LLM Routing", category: "ai" },
+  { name: "Latency/Quality/Token Tradeoffs", category: "ai" },
+  { name: "Streaming Human-AI Interfaces", category: "ai" },
+  { name: "AI Booking Bots", category: "ai" },
+  { name: "AI 3D Generation, Rigging & Animation", category: "ai" },
+  // Full-Stack & Production Engineering
+  { name: "TypeScript", category: "fullstack" },
+  { name: "JavaScript", category: "fullstack" },
+  { name: "Python", category: "fullstack" },
+  { name: "React", category: "fullstack" },
+  { name: "Vue.js", category: "fullstack" },
+  { name: "Node.js", category: "fullstack" },
+  { name: "Django", category: "fullstack" },
+  { name: "Go (Golang)", category: "fullstack" },
+  { name: "Java (Spring Boot)", category: "fullstack" },
+  { name: "SQL", category: "fullstack" },
+  { name: "REST APIs", category: "fullstack" },
+  { name: "Kafka", category: "fullstack" },
+  { name: "Web & Mobile (iOS/Android)", category: "fullstack" },
+  { name: "Docker", category: "fullstack" },
+  { name: "Git", category: "fullstack" },
+  { name: "CI/CD", category: "fullstack" },
+  { name: "Payment/Auth & GDPR Systems", category: "fullstack" },
+  // Forward Deployed Engineering
+  { name: "Stakeholder Embedding & Pain-Point Discovery", category: "fde" },
+  { name: "External Partner Scoping & Integration", category: "fde" },
+  { name: "0-to-1 Ownership", category: "fde" },
+  { name: "Rapid Prototyping", category: "fde" },
+  { name: "Product & UI/UX Design", category: "fde" },
+  { name: "Production Rollout", category: "fde" },
+  { name: "Technical Speaking", category: "fde" },
 ];
 
 export const EDUCATION: Education[] = [
@@ -182,28 +184,28 @@ export interface Award {
 
 export const AWARDS: Award[] = [
   {
-    title: "ByteDance Rockstar Employee Award",
+    title: "ByteDance Employee Rockstar Award",
     org: "ByteDance / TikTok",
     year: "2021",
-    description: "Dedicated Pioneer Team Award — presented to the Global Payment FE SG Team for exemplary contributions to the payments infrastructure.",
+    description: "Dedicated Pioneer Team Award — presented to the Global Payment FE SG Team for exemplary contributions to EU GDPR compliance and regionalized payments infrastructure.",
   },
   {
     title: "CEO Recognition Award — Innovation Category",
     org: "Bank of Singapore",
     year: "2020",
-    description: "Recognized for outstanding contribution as a member of the PitchPerfect Team, an Innovation Challenge idea that saved 3,680 hours globally. Signed by CEO Bahren Shaari.",
+    description: "Recognized for outstanding contribution launching Pitchbook 4.0 and winning Innovation Challenge products saving 3,680 hours across 3 departments, delivering $1.5M/year, and estimated to help sales close deals 2x faster.",
   },
   {
     title: "Innovation Challenge — Just Do It Award",
     org: "Bank of Singapore",
     year: "2020",
-    description: "Awarded for \"SuperSolver\" — a genetic-algorithm portfolio optimizer prototype that led to the formation of an in-house roboadvisory team.",
+    description: "Awarded for \"SuperSolver\" — a Python genetic-algorithm portfolio optimizer prototype that secured backing to form an in-house robo-advisory team.",
   },
   {
     title: "Innovation Challenge — Silver Award",
     org: "Bank of Singapore",
     year: "2020",
-    description: "Awarded for \"Pitchbook 4.0\" — an RM pitch tool that streamlined client presentations, delivering $1.5M in annual savings.",
+    description: "Awarded for \"Pitchbook 4.0\" — an embedded RM pitch platform saving 3,680 hours across 3 departments and delivering $1.5M/year in savings.",
   },
 ];
 
@@ -219,7 +221,7 @@ export const TALKS: Talk[] = [
     title: "Keynote Speaker — SINFO 2024",
     venue: "Instituto Superior Técnico · Lisbon, Portugal",
     year: "2024",
-    description: "Delivered a keynote at SINFO, one of Portugal's largest student-organized tech conferences. Shared insights on building high-scale frontend systems and payment architectures at HoYoverse, covering challenges of serving 8M daily active users across 100+ countries.",
+    description: "Delivered a keynote at SINFO, one of Portugal's largest student-organized tech conferences, on global payment and frontend architecture serving ~8M DAU across 100+ countries at HoYoverse.",
   },
 ];
 
@@ -236,8 +238,8 @@ export const HIGHLIGHTS: Highlight[] = [
   { metric: "15M+", label: "Sign-ups in 48 hours", context: "HoYoverse", prompt: "How did he handle 15M sign-ups in 48 hours?" },
   { metric: "8M", label: "Daily active users", context: "HoYoverse", prompt: "What did he build for 8M daily active users?" },
   { metric: "$1.5M", label: "Annual savings delivered", context: "Bank of Singapore", prompt: "How did he deliver $1.5M in annual savings?" },
-  { metric: "100+", label: "Countries supported", context: "Payment Systems", prompt: "Which countries did his payment systems cover?" },
-  { metric: "50+", label: "Payment methods integrated", context: "HoYoverse", prompt: "Which payment methods did he integrate at HoYoverse?" },
+  { metric: "~4,000", label: "Game Dev & 3D avg DAU", context: "Meta / Manus AI", prompt: "Tell me about the AI game-dev and 3D vertical at Meta / Manus AI" },
+  { metric: ">90%", label: "Enterprise latency cut", context: "Instawork", prompt: "How did he cut load latency by over 90% at Instawork?" },
 ];
 
 /** The four metrics shown as proof on the home page and the portfolio header */

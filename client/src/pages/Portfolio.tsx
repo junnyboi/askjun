@@ -43,10 +43,9 @@ const SECTIONS = [
 const INITIALLY_CLOSED = ["gamedev", "side-projects"];
 
 const SKILL_GROUPS = [
-  { category: "language", label: "Languages" },
-  { category: "framework", label: "Frameworks" },
-  { category: "tool", label: "Tools" },
-  { category: "domain", label: "Domains" },
+  { category: "ai", label: "AI & LLM Agent Systems" },
+  { category: "fullstack", label: "Full-Stack & Production Engineering" },
+  { category: "fde", label: "Forward Deployed Engineering" },
 ];
 
 const CONTACT_LINK_CLASSES =

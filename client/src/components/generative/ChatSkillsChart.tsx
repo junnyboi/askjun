@@ -8,17 +8,15 @@ import { SKILLS } from "@/data/portfolio";
 import { CollapsibleCard } from "./CollapsibleCard";
 
 const CATEGORY_LABELS: Record<string, string> = {
-  language: "Languages",
-  framework: "Frameworks",
-  tool: "Tools",
-  domain: "Domains",
+  ai: "AI & LLM Agent Systems",
+  fullstack: "Full-Stack & Production Engineering",
+  fde: "Forward Deployed Engineering",
 };
 
-const CATEGORY_COLORS: Record<string, string> = {
-  language: "#E60000",
-  framework: "#3B82F6",
-  tool: "#10B981",
-  domain: "#F59E0B",
+const CATEGORY_DOT_CLASSES: Record<string, string> = {
+  ai: "bg-accent",
+  fullstack: "bg-foreground",
+  fde: "bg-muted-foreground",
 };
 
 export function ChatSkillsChart() {
@@ -40,8 +38,7 @@ export function ChatSkillsChart() {
           >
             <div className="flex items-center gap-2 mb-1.5">
               <div
-                className="w-2 h-2 rounded-full"
-                style={{ backgroundColor: CATEGORY_COLORS[category] }}
+                className={`w-2 h-2 rounded-full ${CATEGORY_DOT_CLASSES[category] || "bg-accent"}`}
               />
               <span className="text-xs font-mono text-muted-foreground uppercase">
                 {CATEGORY_LABELS[category] || category}

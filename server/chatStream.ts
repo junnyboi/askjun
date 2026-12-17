@@ -73,8 +73,9 @@ const JUN_CONTEXT_SIGNALS = [
   "him", "boh", "portfolio", "resume", "cv",
   "hire", "experience", "career", "role", "company",
   "meta", "manus", "hoyo", "tiktok", "bytedance", "bank of singapore", "instawork", "dbs",
-  "skill", "tech stack", "react", "typescript", "frontend", "full stack",
-  "payment", "gdpr", "ai agent", "singapore",
+  "cue", "jev", "pitchbook", "supersolver",
+  "skill", "tech stack", "react", "typescript", "frontend", "full stack", "fullstack",
+  "payment", "gdpr", "ai agent", "llm", "sub-agent", "orchestration", "routing", "3d", "rigging", "forward deployed", "singapore",
   "salary", "compensation", "contact", "email", "linkedin", "github",
   "education", "university", "nus", "smu", "eindhoven",
   "award", "achievement", "metric",
@@ -301,7 +302,7 @@ async function handleChatStream(req: Request, res: Response) {
     }
 
     if (shouldReplace) {
-      fullContent = "Jun is currently a **Senior Frontend Software Engineer at Meta (Manus AI)** in Singapore, building the core AI agent conversation interface. He has 7+ years of experience across **Meta**, **Instawork**, **HoYoverse**, **TikTok/ByteDance**, **Bank of Singapore**, and **DBS Bank**. What specific role or company would you like to know more about?";
+      fullContent = "Jun is currently a **Fullstack AI Agent Engineer at Meta / Manus AI** in Singapore, shipping production LLM agent runtimes (Jev intent classification, sub-agent orchestration, dynamic routing), partner-integrated Cue workflows, and the AI game-dev & 3D vertical. He has 7+ years of experience across **Meta / Manus AI**, **Instawork**, **HoYoverse**, **TikTok/ByteDance**, **Bank of Singapore**, and **DBS Bank**. What specific role or company would you like to know more about?";
       res.write(`data: ${JSON.stringify({ type: "replace", content: fullContent })}\n\n`);
     }
 

@@ -1,11 +1,11 @@
 ---
 id: company-meta
-title: Meta/Manus Company Context
-keywords: [meta, manus, acquisition, valuation, butterfly, revenue, demo, million, billion]
+title: Meta / Manus AI Company Context
+keywords: [meta, manus, acquisition, valuation, butterfly, revenue, demo, million, billion, cue, jev]
 priority: medium
-tokens: 200
-content_hash: "f8a9b0c1"
-version: 1
+tokens: 220
+content_hash: "f8a9b0c2"
+version: 2
 ---
 
 ## Meta / Manus AI — Company Context
@@ -14,4 +14,4 @@ version: 1
 - Meta acquired Manus for $2-3 billion in December 2025 (later blocked by China's NDRC)
 - Revenue run rate of $125M by December 2025
 - Launch demo drew over 1 million views within 20 hours; invitation codes resold for up to $13,800
-- Jun built the core AI agent conversation UI, real-time streaming, scheduled tasks, and collaboration features
+- As a Fullstack AI Agent Engineer, Jun launched partner-integrated Cue travel booking workflows, owns the AI game-dev & 3D vertical (~4,000 average DAU), engineered Jev prompt intent classification, coordinator & sub-agent orchestration, and dynamic LLM routing, and architected stateful React/TypeScript PC and mobile interfaces

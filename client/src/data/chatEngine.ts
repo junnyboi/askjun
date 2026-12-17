@@ -1,9 +1,7 @@
 /*
  * ============================================================================
- * askJun Chat Engine — Client-side AI response simulation
- * Since this is a static site, we simulate intelligent responses using
- * keyword matching and pre-crafted answers. This demonstrates the UX pattern
- * while keeping the site deployable without API keys.
+ * askJun Chat Engine — Client-side offline fallback responses
+ * Used only if the server cannot be reached. Aligned with the 2026-12-18 CV.
  * ============================================================================
  */
 
@@ -14,184 +12,149 @@ interface ChatResponse {
 }
 
 const KNOWLEDGE_BASE: Record<string, ChatResponse> = {
-  // Meta / Manus
+  // Meta / Manus AI
   meta: {
-    text: `Jun is currently a **Senior Frontend Software Engineer at Meta**, working on the **Manus AI** platform — one of the most advanced AI agent systems in the world (acquired by Meta for **$2-3 billion**).
+    text: `Jun is currently a **Fullstack AI Agent Engineer at Meta / Manus AI** in Singapore (since Feb 2026), building production LLM systems and embedded product delivery.
 
 His key contributions include:
 
-- **Spearheaded** the core AI agent conversation interface with real-time streaming responses, context management, and interactive components using React and TypeScript
-- **Architected and drove** scheduled task management, dynamic navigation, settings dialogs, and document previewing
-- **Championed** real-time collaboration and sharing features for multi-user AI interaction
-- **Pioneered** a game development use case by vibe-coding two production-ready games (TeaPets & TeaPets 3D) that went viral internally — directly influencing the team to explore game dev as a product vertical
-
-This is essentially the same kind of interface you're using right now to chat with me. Meta, if you will.`,
+- **Partner-Integrated Workflows (Cue):** Owned full-stack delivery through live launch of hotel, flight, train, and transfer booking workflows across backend, web, mobile (iOS/Android), and agent codebases—scoping integrations with external travel providers and balancing latency, correctness, and token usage.
+- **0-to-1 Vertical Ownership (Game Dev & 3D):** End-to-end platform owner for Manus AI's AI game-dev & 3D vertical—driving product strategy, UI/UX prototyping, and foundational tooling for AI game creation and 3D generation, rigging, and animation, reaching **~4,000 average DAU**.
+- **LLM Agent Runtime & Dynamic Routing:** Shipped **Jev** prompt intent classification, coordinator and sub-agent (subtask) orchestration, and dynamic LLM model routing to production for complex requests like large-deal negotiations.
+- **Human-AI Product UI & Rollout:** Architected stateful React/TypeScript interfaces across PC and mobile—real-time streaming multi-turn chat, context management, scheduled tasks, document previews, multi-user artifact collaboration, and billing.`,
   },
 
   manus: {
-    text: `Manus AI is the advanced AI agent platform Jun has been building at Meta — valued at **$2-3 billion** with a **$125M revenue run rate**. Think of it as an AI that can actually *do things* — not just chat, but execute tasks, manage files, browse the web, and collaborate with humans in real-time.
+    text: `At **Meta / Manus AI**, Jun is a **Fullstack AI Agent Engineer** shipping across backend, web, mobile (iOS/Android), and LLM agent runtimes:
 
-Jun **spearheaded** the core frontend architecture for this platform, including:
-- The conversation interface with real-time streaming responses
-- Dynamic navigation and settings systems
-- Document previewing and file action capabilities
-- Real-time collaboration features
-
-He also **championed** a game development use case within Manus, vibe-coding two production-ready games (TeaPets & TeaPets 3D) that went viral across the workplace for weeks — directly influencing the team to explore game dev as a new product vertical.
-
-The irony of building an AI agent conversation interface and then showcasing it via... an AI agent conversation interface is not lost on us.`,
+- **Cue Travel Bookings:** End-to-end partner-integrated workflows for hotels, flights, trains, and transfers across web, mobile, backend, and agent codebases.
+- **AI Game Dev & 3D Vertical (~4,000 avg DAU):** End-to-end owner for AI game creation and 3D generation, rigging, and animation tooling.
+- **Agent Runtime & Routing (Jev):** Prompt intent classification, coordinator & sub-agent orchestration, and dynamic LLM model routing balancing quality, latency, and token cost.
+- **Human-AI Interfaces:** Stateful React/TypeScript multi-turn streaming chat, scheduled tasks, document previews, multi-user artifact collaboration, and billing.`,
   },
 
   // AI experience
   ai: {
-    text: `Jun has deep experience building **AI-native user interfaces**, which is arguably the most in-demand frontend specialization in 2026.
+    text: `Jun specializes in **production LLM systems and AI agent engineering** across the full stack:
 
-**At Meta (Manus AI):**
-- Spearheaded the AI agent conversation interface with real-time streaming
-- Pioneered context management for multi-turn agent interactions
-- Championed document previewing for AI-generated artifacts
-- Vibe-coded two production-ready games that went viral internally, influencing a new product vertical
+**At Meta / Manus AI (Fullstack AI Agent Engineer):**
+- Shipped **Jev** prompt intent classification, coordinator & sub-agent (subtask) orchestration, and dynamic LLM model routing to production
+- Launched partner-integrated **Cue** conversational travel booking workflows balancing latency, correctness, and token usage
+- Owns the **AI game-dev & 3D vertical (~4,000 average DAU)** covering AI game creation, 3D generation, rigging, and animation
+- Architected stateful streaming React/TypeScript multi-turn chat and multi-user artifact collaboration across PC and mobile
 
 **At Instawork:**
-- Integrated an AI booking bot to automate user shift booking flows
-- Extended messaging systems with AI-assisted features
+- Extended Sendbird multi-recruiter group channels and integrated an **AI booking bot** across partner web and Pro mobile (Hyperview)
 
-His unique value proposition is **bridging complex AI/ML backend systems with intuitive, responsive frontend experiences**. He doesn't just make things look pretty — he makes AI feel natural to interact with.
-
-In fact, this very site — **askJun** — is a working example of Jun's ability to design and ship a production-ready AI agent from scratch. You're chatting with the proof.`,
+In fact, this very site — **askJun** — is a working example of his ability to design and ship a production AI agent end-to-end.`,
   },
 
   // Payments / HoYoverse
   payment: {
-    text: `Jun spent **3 years at HoYoverse** (the studio behind Genshin Impact) building payment infrastructure at massive scale:
+    text: `Jun spent **3 years at HoYoverse (formerly miHoYo)** building global payment and account systems at massive scale:
 
-- **~$57M processed** during launch week of new game titles
-- **50+ payment methods** integrated across **100+ countries**
-- **~8M daily active users** supported with sub-second latency
-- **15M sign-ups in 48 hours** during peak launches
+- **50+ payment providers** integrated across **100+ countries** (Vue.js, TypeScript)
+- **~USD $57M processed** across **~70M launch-week downloads**
+- **~8M daily active users** and **~SGD 5M/day** supported at sub-second latency
+- **~15M sign-ups in 48 hours** during flagship launches across 5 titles on mobile, PC, and consoles
 
-He built modular Vue.js + TypeScript UIs for web top-up and in-game cashier systems, with client-side validation, adaptive loading, and tokenization. He also partnered with backend/SRE teams to cut frontend live-ops incidents by 30%.
-
-If you need someone who understands payment systems at global scale, Jun has literally processed more transactions than most fintech startups.`,
+He also partnered with Backend/SRE and ops/finance stakeholders to cut frontend live-ops incidents by 30% and ship internal analytics dashboards.`,
   },
 
   hoyo: {
-    text: `**HoYoverse** (formerly miHoYo) is the studio behind Genshin Impact, Honkai: Star Rail, and other massive titles. Jun was a **Senior Frontend Software Engineer** there from July 2022 to July 2025.
+    text: `**HoYoverse (formerly miHoYo)** is the studio behind Genshin Impact, Honkai: Star Rail, and other flagship titles. Jun was a **Senior Frontend Software Engineer** there from July 2022 to July 2025 (Singapore / Shanghai).
 
 Key achievements:
-- Scaled account and payments frontends for **5 flagship titles** across iOS, Android, PC, PS4/PS5, and Xbox
-- Delivered ultra-resilient auth flows handling **~15M sign-ups in 48h**
-- Built payment UIs integrating **50+ methods across 100+ countries**
-- Supported **~8M DAU** and **≈ SGD 5M in daily transactions**
-- **Keynote speaker at SINFO 2024** tech conference in Lisbon, Portugal
-
-He was also responsible for internal ops/finance tools that powered event strategies and report generation.`,
+- Integrated **50+ payment providers across 100+ countries** (Vue.js, TypeScript) for web top-up, in-game cashier, and auth flows across **5 flagship titles** on mobile, PC, and consoles
+- Supported **~8M DAU**, **~SGD 5M/day**, **~15M 48h launch sign-ups**, and **~USD $57M** across ~70M launch-week downloads at sub-second latency
+- Cut frontend live-ops incidents by **30%** with Backend/SRE and shipped internal analytics dashboards for global event strategy
+- **Keynote speaker at SINFO 2024** (Lisbon, Portugal) on global payment and frontend architecture`,
   },
 
   genshin: {
-    text: `Yes! Jun worked on **Genshin Impact** (and Honkai: Star Rail, among others) at HoYoverse. He was responsible for the account and payment frontend systems that powered these games globally.
+    text: `Yes! Jun worked on the global account and payment systems powering **HoYoverse's 5 flagship titles** (including Genshin Impact and Honkai: Star Rail) across mobile, PC, and consoles.
 
-When Genshin launched new content, his auth systems handled **~15M sign-ups in 48 hours** while maintaining sub-second latency. His payment UIs processed transactions across **100+ countries** with **50+ payment methods**.
-
-That's the kind of scale where a single CSS animation frame drop could cost millions in lost transactions. No pressure.`,
+His auth flows handled **~15M sign-ups in 48 hours** at sub-second latency, and his payment UIs integrated **50+ payment providers across 100+ countries**, supporting **~8M DAU** and **~USD $57M** in launch-week volume.`,
   },
 
   // TikTok / GDPR
   tiktok: {
-    text: `Jun was a **Full Stack Software Engineer at TikTok/ByteDance** from June 2021 to July 2022, based in Singapore.
+    text: `Jun was a **Full Stack Software Engineer at TikTok, ByteDance** from June 2021 to July 2022 in Singapore.
 
-His most impactful work was **spearheading GDPR/data-residency compliance for payments**:
-- Rebuilt and localized merchant/advertiser and admin portals using React, Node.js (BFF), and Golang
-- Implemented data separation, consent, and audit logging
-- Delivered under tight regulatory deadline, **averting potential multi-million-euro fines**
-
-He also built global payments infrastructure that improved regional reliability and enabled EU/US operations without cross-border data flow.
-
-Recognition: **Employee Rockstar Award 2021** and TikTok Employee Ambassador program.`,
+Key outcomes:
+- Delivered **EU GDPR and data-residency compliance** for payments under a hard regulatory deadline—rebuilding merchant, advertiser, and admin portals (React, Node.js BFF, Go) with data separation, consent, and audit logging, averting potential multi-million-euro fines
+- Designed a reusable **API-driven UI rendering framework** (user-configurable responses) and regionalized payment flows enabling EU/US operations without cross-border data transfer
+- Awarded the **ByteDance Employee Rockstar Award (2021)**`,
   },
 
   gdpr: {
-    text: `GDPR compliance was one of Jun's most high-stakes projects at TikTok. The EU was threatening **multi-million-euro fines** if TikTok didn't achieve data residency compliance by the regulatory deadline.
+    text: `At **TikTok, ByteDance**, Jun delivered **EU GDPR and data-residency compliance** for payments under a hard regulatory deadline:
 
-Jun spearheaded the effort for the payments division:
-- **Rebuilt** merchant/advertiser and admin portals with data separation
-- **Localized** systems using React, Node.js (BFF), and Golang
-- Implemented **consent management** and **audit logging**
-- Delivered **within months** under the regulatory deadline
-
-This wasn't a "nice to have" feature — it was existential for TikTok's EU operations. The kind of pressure that separates senior engineers from the rest.`,
+- Rebuilt merchant, advertiser, and admin portals in **React, Node.js BFF, and Go** with data separation, consent, and audit logging
+- Built regionalized payment flows enabling EU/US operations without cross-border data transfer
+- Averted potential **multi-million-euro fines** and earned the **ByteDance Employee Rockstar Award (2021)**`,
   },
 
   // Bank of Singapore
   bank: {
-    text: `Jun started his career at **Bank of Singapore** (Jul 2019 — Apr 2021) as part of the prestigious **Management Associate Program**.
+    text: `At **Bank of Singapore** (Jul 2019 — Apr 2021, Full Stack Software Engineer), Jun embedded directly with global Relationship Manager (RM) and sales teams:
 
-Key achievements:
-- **CEO Recognition Award 2020** — Innovation Category
-- Engineered an RM front-office web app (React, Java Spring Boot, Kafka) that replaced a manually-generated Excel workbook, **saving thousands of manhours monthly**
-- Led **2 winning Innovation Challenge products** end-to-end
-- Launched an RM pitch tool projected to save **3,680 hours** across 3 departments globally, delivering **$1.5M/annum in savings**
-- Prototyped a **genetic-algorithm portfolio optimizer** in Python that led to the formation of an in-house roboadvisory team
+- **Embedded Business Delivery (Pitchbook 4.0):** Diagnosed manual pitch pain points, prototyped MVPs, and launched **2 winning Innovation Challenge products** saving **3,680 hours across 3 departments**, delivering **$1.5M/year**, and estimated to help sales **close deals 2x faster** (**CEO Recognition Award, 2020**)
+- **Legacy Replacement & 0-to-1 Prototyping:** Replaced macro-generated monthly Excel RM workbooks with a real-time front-office platform (**React, Java Spring Boot, Kafka**) saving thousands of hours/month; prototyped **SuperSolver**, a Python genetic-algorithm portfolio optimizer that secured backing to form an in-house robo-advisory team
 
-Before that, he was a **Data Scientist at DBS Bank** (2018), where he analyzed ~6M client relationships using graph theory, driving sales by at least 150%.`,
+Before that, he was a **Data Scientist at DBS Bank, Pte Ltd** (Aug–Dec 2018), building graph-theory network analysis across **~6M client account relationships** to identify KOL leads and help drive a **150%+ lift in targeted sales**.`,
   },
 
-  // Tech stack — the same list the server gives (from the CV)
+  // Tech stack — exact three CV pillars
   stack: {
-    text: `**Languages:** JavaScript, React, Vue, TypeScript, Python, Django, SQL
+    text: `**AI & LLM Agent Systems:** LLM Agent Runtimes, Coordinator & Sub-Agent Orchestration, Prompt Intent Classification (Jev), Dynamic LLM Routing, Latency/Quality/Token Tradeoffs, Streaming Human-AI Interfaces, AI Booking Bots, AI 3D Generation, Rigging & Animation
 
-**Tools:** Git, Docker, Shell, Browser Dev Tools, Postman, Fiddler, CI/CD pipelines
+**Full-Stack & Production Engineering:** TypeScript, JavaScript, Python, React, Vue.js, Node.js, Django, Go (Golang), Java (Spring Boot), SQL, REST APIs, Kafka, Web & Mobile (iOS/Android), Docker, Git, CI/CD, Payment/Auth & GDPR Systems
 
-**Domains:** AI Agent Interfaces, Payment Systems (50+ methods, 100+ countries), High-Traffic Architecture (8M DAU), GDPR Compliance`,
+**Forward Deployed Engineering:** Stakeholder Embedding & Pain-Point Discovery, External Partner Scoping & Integration, 0-to-1 Ownership, Rapid Prototyping, Product & UI/UX Design, Production Rollout, Technical Speaking`,
   },
 
   react: {
-    text: `React is Jun's primary frontend framework, and he's been using it professionally since 2019 across some of the most demanding environments:
+    text: `React and TypeScript anchor Jun's product UI work across his career:
 
-- **Meta/Manus** — Complex stateful AI agent interfaces with real-time streaming
-- **Instawork** — Cross-platform features with React/TypeScript + Python Django
-- **TikTok** — GDPR-compliant merchant portals under regulatory pressure
-- **Bank of Singapore** — Front-office RM tools with Spring Boot microservices
+- **Meta / Manus AI** — Stateful PC & mobile human-AI interfaces with real-time streaming chat, scheduled tasks, document previews, and multi-user artifact collaboration
+- **Instawork** — Partner web & Pro mobile (Hyperview) messaging, AI booking bot, and two-sided ratings with Python Django
+- **TikTok, ByteDance** — EU GDPR-compliant merchant/advertiser portals and a reusable API-driven UI rendering framework with Node.js BFF & Go
+- **Bank of Singapore** — Real-time front-office RM platform backed by Java Spring Boot & Kafka
 
-He also has deep Vue.js experience from HoYoverse (3 years building payment UIs for Genshin Impact). This dual-framework fluency gives him a nuanced understanding of component architecture that goes beyond any single ecosystem.`,
+He also spent 3 years shipping modular **Vue.js + TypeScript** payment systems at HoYoverse.`,
   },
 
   typescript: {
-    text: `TypeScript is Jun's language of choice for frontend development. He's used it extensively at:
-
-- **Meta/Manus** — Type-safe AI agent conversation interfaces
-- **Instawork** — Full-stack features with React/TypeScript
-- **HoYoverse** — Modular Vue + TypeScript payment UIs at massive scale
-
-His TypeScript usage isn't just "adding types to JavaScript" — it's leveraging discriminated unions, template literal types, and strict null checking to build **provably correct UI state machines** for complex interactive systems.`,
+    text: `TypeScript is Jun's primary language across frontend, Node.js BFF, and AI agent tooling—shipped in production at **Meta / Manus AI**, **Instawork**, **HoYoverse**, and **TikTok, ByteDance**, alongside Python (Django), Go, and Java (Spring Boot).`,
   },
 
-  // Why hire Jun — the money question
+  // Why hire Jun
   whyhire: {
     text: `Here's the case for Jun in 30 seconds:
 
-**Scale:** He built payment UIs that processed **$57M in a single launch week** at HoYoverse — a $24.2B company with 225M+ downloads. His auth flows handled **15M sign-ups in 48 hours** without breaking a sweat.
+**Production LLM & Agent Systems:** At **Meta / Manus AI**, he launched partner-integrated **Cue** travel booking workflows across backend, web, mobile (iOS/Android), and agent codebases, owns the **AI game-dev & 3D vertical (~4,000 avg DAU)**, and shipped **Jev** prompt intent classification, coordinator & sub-agent orchestration, and dynamic LLM routing.
 
-**AI:** He engineered the core conversation interface for **Manus AI** — the agent platform Meta acquired for **$2-3 billion**. He's not just using AI tools; he's building the tools.
+**Embedded 0-to-1 Delivery:** Proven forward-deployed execution—embedding with business, product, and external partner teams from pain-point discovery through rollout (including **Pitchbook 4.0** at Bank of Singapore: **$1.5M/yr savings**, est. **2x faster deal closes**, CEO Recognition Award).
 
-**Impact:** At TikTok (1B MAU, $58B revenue), his GDPR compliance work protected the company from multi-million-euro fines. At Bank of Singapore ($120B AUM), his innovation projects saved **$1.5M annually**.
+**Global Scale & Reliability:** Integrated **50+ payment providers across 100+ countries** at HoYoverse (~8M DAU, ~15M 48h sign-ups, ~$57M launch week), delivered **EU GDPR compliance** at TikTok (Employee Rockstar Award), and cut enterprise load latency **>90%** at Instawork.
 
-**Range:** React, TypeScript, Vue, Python, Django, SQL — frontend specialist who goes full-stack when needed.
+**Full-Stack Range:** TypeScript, Python, React, Vue.js, Node.js, Django, Go, Java (Spring Boot), Kafka, web & mobile, and LLM agent runtimes.
 
-**Proof:** You're chatting with it. This site — **askJun** — is a production AI agent he designed and shipped from scratch. The portfolio *is* the portfolio piece.`,
+**Proof:** You're chatting with it—**askJun** is a production AI agent he built from scratch.`,
   },
 
   // Why looking / availability
   looking: {
-    text: `Jun is exploring new opportunities because he's ready for his next challenge. He's particularly interested in roles where he can:
+    text: `Jun is exploring new opportunities where he can own 0-to-1 delivery on production LLM systems and high-impact products:
 
-1. **Build AI-native products** — His recent work at Meta/Manus has given him deep expertise in AI agent interfaces
-2. **Work at scale** — He thrives in environments with millions of users (8M DAU at HoYoverse, TikTok's global platform)
-3. **Drive technical innovation** — From genetic algorithms at Bank of Singapore to real-time collaboration at Manus
+1. **Production AI & Agent Systems** — Deep hands-on experience shipping LLM agent runtimes, dynamic routing, sub-agent orchestration, and streaming human-AI UIs at Meta / Manus AI
+2. **Embedded Product Delivery** — Embedding directly with business, product, and external partner teams to diagnose pain points and ship end-to-end
+3. **Proven Global Scale** — ~8M DAU payment platforms at HoYoverse, EU GDPR compliance at TikTok, and >90% latency cuts at Instawork
 
 He's looking for **Forward Deployed Engineer or Senior Software Engineer roles** at companies building AI-native products. Singapore-based preferred, but open to compelling opportunities.
 
-*Note: For specific compensation discussions, please reach out directly via email or LinkedIn.*`,
+*Note: For compensation discussions, please reach out directly via email or LinkedIn.*`,
   },
 
   salary: {
@@ -200,46 +163,40 @@ He's looking for **Forward Deployed Engineer or Senior Software Engineer roles**
 
   // Challenge / achievement
   challenge: {
-    text: `Jun's biggest technical challenges span different dimensions:
+    text: `Jun's biggest technical challenges span four dimensions:
 
-**Highest Stakes:** GDPR compliance at TikTok — rebuilding payment portals under a regulatory deadline where failure meant multi-million-euro fines. No room for error, no room for delay.
+**Production LLM Runtime Complexity:** Engineering **Jev** prompt intent classification, coordinator & sub-agent orchestration, dynamic LLM model routing, and partner-integrated **Cue** workflows at Meta / Manus AI while balancing response latency, answer correctness, and token cost.
 
-**Highest Scale:** HoYoverse game launches — 15M sign-ups in 48 hours, $57M processed in launch week. When your auth system hiccups, it's front-page news on gaming Reddit.
+**Highest Stakes:** Delivering **EU GDPR and data-residency compliance** for TikTok payments under a hard regulatory deadline to avert potential multi-million-euro fines.
 
-**Highest Complexity:** AI agent interfaces at Meta/Manus — building UIs for systems that are fundamentally non-deterministic. The AI might return a document, execute a task, or ask a clarifying question. Your frontend needs to handle all of it gracefully.
+**Highest Scale:** HoYoverse game launches—**~15M sign-ups in 48 hours**, **~$57M across ~70M launch-week downloads**, and **50+ payment providers across 100+ countries** at sub-second latency.
 
-**Most Creative:** The genetic-algorithm portfolio optimizer at Bank of Singapore — a Python prototype that was compelling enough to spawn an entire roboadvisory team.`,
+**Embedded 0-to-1 Impact:** Shipping **Pitchbook 4.0** ($1.5M/yr savings, est. 2x faster deal closes) and prototyping **SuperSolver** (Python genetic-algorithm optimizer) at Bank of Singapore.`,
   },
 
   // Speaking / SINFO
   speaking: {
-    text: `Jun was a **keynote speaker at SINFO 2024**, one of Portugal's largest tech conferences, held in Lisbon.
-
-SINFO is organized by students at Instituto Superior Técnico and attracts speakers from top tech companies worldwide. Jun shared insights from his experience building high-scale frontend systems at HoYoverse.
-
-This kind of public speaking demonstrates not just technical depth, but the ability to communicate complex ideas to diverse audiences — a critical skill for senior engineers who need to influence across teams and organizations.`,
+    text: `Jun was a **keynote speaker at SINFO 2024** (Lisbon, Portugal), one of Portugal's largest student-organized tech conferences at Instituto Superior Técnico, presenting on global payment and frontend architecture serving ~8M DAU across 100+ countries at HoYoverse.`,
   },
 
   // Education
   education: {
-    text: `Jun has a diverse educational background:
+    text: `Jun's educational background:
 
-- **National University of Singapore** — Industrial & Systems Engineering (Honours), 2015-2019
-- **Eindhoven University of Technology** (Netherlands) — Masters Exchange in Industrial Engineering & Innovation Sciences, 2018
-- **Singapore Management University** — Advanced Certification in Private Banking, 2020
+- **Singapore Management University** — Advanced Certification in Private Banking (2020)
+- **Eindhoven University of Technology** — Industrial Engineering & Innovation Sciences (Masters), Exchange (2018)
+- **National University of Singapore** — Industrial & Systems Engineering (Honours) (2015–2019)
 
-The ISE background gives him a **systems thinking** approach to software engineering — he doesn't just build features, he optimizes entire workflows. The private banking certification from his Bank of Singapore days adds financial domain expertise that's rare among frontend engineers.`,
+His ISE background brings a systems-thinking and optimization mindset to software and AI architecture, complemented by private banking domain expertise.`,
   },
 
   // Awards
   awards: {
-    text: `Jun has been recognized multiple times across his career:
+    text: `Jun's career awards and recognition:
 
-- **ByteDance Rockstar Employee Award 2021** — Dedicated Pioneer Team Award, for his GDPR compliance work at TikTok
-- **Bank of Singapore CEO Recognition Award 2020** — Innovation Category
-- **Bank of Singapore Innovation Challenge** — Just Do It Award & Silver Award for leading winning products
-
-These aren't participation trophies — they're recognition from CEOs and leadership teams at major organizations for delivering measurable business impact.`,
+- **ByteDance Employee Rockstar Award (2021)** — For EU GDPR compliance and regionalized payments infrastructure at TikTok
+- **Bank of Singapore CEO Recognition Award (2020)** — For Pitchbook 4.0 & Innovation Challenge products delivering $1.5M/year and est. 2x faster deal closes
+- **Bank of Singapore Innovation Challenge (2020)** — Just Do It Award (**SuperSolver**) & Silver Award (**Pitchbook 4.0**)`,
   },
 
   // Easter egg: appearance
@@ -254,22 +211,21 @@ As an AI, would I trust him with building me? Not that I really had a choice, bu
 
   // Default / greeting
   hello: {
-    text: `Hey there! 👋 I'm Jun's AI portfolio assistant. I know everything about his professional background, technical skills, and career achievements.
+    text: `Hey there! I'm Jun's AI portfolio assistant. I know everything about his work as a **Fullstack AI Agent Engineer** across production LLM systems, embedded product delivery, and global payments.
 
 Here are some things you can ask me:
-- **"What's his experience with AI?"** — His latest work at Meta/Manus
-- **"Tell me about payments"** — HoYoverse's $57M launch week
-- **"What tech stack?"** — React, TypeScript, Python, and more
-- **"Why is he looking?"** — Current situation and interests
-- **"Biggest challenge?"** — From GDPR deadlines to 15M sign-ups
+- **"What's his current role?"** — Cue, Jev, dynamic LLM routing, and the AI Game Dev & 3D vertical at Meta / Manus AI
+- **"Tell me about payments"** — HoYoverse's 50+ providers and ~$57M launch week
+- **"What tech stack?"** — AI/LLM agent systems, full-stack engineering, and forward deployed delivery
+- **"Why should I hire Jun?"** — The 30-second pitch
 
-Or just ask anything — I'll do my best to help!`,
+Or just ask anything about Jun's career!`,
   },
 };
 
 // Keyword matching engine
 const KEYWORD_MAP: Record<string, string[]> = {
-  meta: ["meta", "facebook", "faang"],
+  meta: ["meta", "facebook", "faang", "cue", "jev", "routing", "sub-agent", "orchestration", "3d", "rigging"],
   manus: ["manus", "agent platform", "ai platform"],
   ai: ["ai", "artificial intelligence", "machine learning", "ml", "agent", "llm", "chatbot"],
   payment: ["payment", "pay", "transaction", "cashier", "top-up", "topup", "fintech", "money"],
@@ -277,12 +233,12 @@ const KEYWORD_MAP: Record<string, string[]> = {
   genshin: ["genshin impact"],
   tiktok: ["tiktok", "bytedance", "byte dance"],
   gdpr: ["gdpr", "compliance", "data residency", "regulation", "privacy", "eu"],
-  bank: ["bank", "dbs", "finance", "banking", "innovation challenge", "roboadvisory"],
+  bank: ["bank", "dbs", "finance", "banking", "innovation challenge", "roboadvisory", "pitchbook", "supersolver"],
   stack: ["stack", "tech", "technology", "tools", "framework", "language", "skill"],
   react: ["react", "frontend framework", "component"],
   typescript: ["typescript", "ts", "type"],
   whyhire: ["why should i hire", "why hire", "why should we hire", "convince me", "sell yourself", "pitch"],
-  looking: ["looking", "opportunity", "new role", "why leave", "leaving", "available", "hiring", "job"],
+  looking: ["looking", "opportunity", "new role", "why leave", "leaving", "available", "hiring", "job", "forward deployed"],
   salary: ["salary", "compensation", "comp", "pay", "tc", "total comp", "money", "offer", "package"],
   challenge: ["challenge", "difficult", "hardest", "biggest", "achievement", "proud", "accomplish"],
   speaking: ["speak", "sinfo", "conference", "keynote", "lisbon", "portugal", "talk", "present"],
@@ -316,8 +272,8 @@ const UNKNOWN_RESPONSE: ChatResponse = {
   text: `That's a great question! You should reach Jun directly at **[boh.ze.jun@gmail.com](mailto:boh.ze.jun@gmail.com)** or connect with him on **[LinkedIn](https://linkedin.com/in/junboh)** to discuss that topic.
 
 In the meantime, here are some things I *can* help with:
-- His experience at **Meta/Manus**, **HoYoverse**, **TikTok**, or **Bank of Singapore**
-- His **technical skills** and **tech stack**
+- His experience at **Meta / Manus AI**, **Instawork**, **HoYoverse**, **TikTok**, or **Bank of Singapore**
+- His **AI & LLM agent systems** and **full-stack tech stack**
 - His **awards** and **achievements**
 - Why he's **looking for new opportunities**`,
 };
@@ -342,9 +298,9 @@ export function shouldSimulateToolUse(query: string): boolean {
 
 export function getToolUseResponse(): ChatResponse {
   return {
-    text: `Here's Jun's latest resume. You can view it directly or download the PDF.
+    text: `Here's Jun's latest 1-page CV. You can view it directly or download the PDF.
 
-The resume covers his experience at Meta (Manus AI), Instawork, HoYoverse, TikTok/ByteDance, Bank of Singapore, and DBS Bank — along with his full technical skill set and education.
+The CV covers his experience as a Fullstack AI Agent Engineer across Meta / Manus AI, Instawork, HoYoverse, TikTok/ByteDance, Bank of Singapore, and DBS Bank — along with his full technical skill set and education.
 
 For the most up-to-date version or to discuss opportunities, reach out at **[boh.ze.jun@gmail.com](mailto:boh.ze.jun@gmail.com)**.`,
     toolUse: {

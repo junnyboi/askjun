@@ -56,4 +56,38 @@ describe("keywordRouter", () => {
     expect(result!.category).toBe("self_identification");
     expect(result!.response).not.toMatch(/gpt|gemini|openai|deepseek/i);
   });
+
+  it("reflects the updated Fullstack AI Agent Engineer title and Meta / Manus AI scope", () => {
+    const current = keywordRoute("What's his current role?");
+    expect(current).not.toBeNull();
+    expect(current!.response).toContain("Fullstack AI Agent Engineer at Meta / Manus AI");
+    expect(current!.response).toContain("Cue");
+    expect(current!.response).toContain("Jev");
+    expect(current!.response).toContain("~4,000");
+    expect(current!.response).not.toContain("Senior Frontend Software Engineer at Meta");
+
+    const intro = keywordRoute("Who is Jun?");
+    expect(intro).not.toBeNull();
+    expect(intro!.response).toContain("Fullstack AI Agent Engineer");
+    expect(intro!.response).not.toContain("Senior Frontend / Full Stack");
+  });
+
+  it("returns the updated 1-page CV description and three-pillar CV skills taxonomy", () => {
+    const cv = keywordRoute("Can I download his resume?");
+    expect(cv!.response).toContain("1-page PDF");
+    expect(cv!.response).not.toContain("2-page PDF");
+
+    const stack = keywordRoute("What's his tech stack?");
+    expect(stack!.response).toContain("AI & LLM Agent Systems");
+    expect(stack!.response).toContain("Full-Stack & Production Engineering");
+    expect(stack!.response).toContain("Forward Deployed Engineering");
+    expect(stack!.response).toContain("Dynamic LLM Routing");
+    expect(stack!.response).toContain("Go (Golang)");
+  });
+
+  it("does not hijack Pitchbook 4.0 or mobile engineering queries with canned routes", () => {
+    expect(keywordRoute("Tell me about Pitchbook 4.0 and SuperSolver")).toBeNull();
+    expect(keywordRoute("What mobile iOS/Android features did he build at Meta?")).toBeNull();
+    expect(keywordRoute("What is his phone number?")?.category).toBe("phone");
+  });
 });
