@@ -102,22 +102,51 @@ export default function Portfolio() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Track active section on scroll
+  // Track active section deterministically from scroll position so the highlight
+  // always starts on Experience, follows the heading below the sticky header, and
+  // reaches Contact at the bottom of the page.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
+    let frame = 0;
+    const updateActive = () => {
+      frame = 0;
+      if (window.scrollY < 40) {
+        setActiveSection(SECTIONS[0].id);
+        return;
+      }
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActiveSection(SECTIONS[SECTIONS.length - 1].id);
+        return;
+      }
+      // Matches scroll-mt-20 (80px) plus comfortable buffer below the 56px sticky header
+      const activationLine = Math.min(160, window.innerHeight * 0.25);
+      let current = SECTIONS[0].id;
+      for (const { id } of SECTIONS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= activationLine) {
+          current = id;
+        } else {
+          break;
         }
-      },
-      { rootMargin: "-20% 0px -60% 0px" }
-    );
-    SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
+      }
+      setActiveSection(current);
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [openSections]);
 
   return (
     <div className="relative flex min-h-screen flex-col">
@@ -152,6 +181,7 @@ export default function Portfolio() {
                 key={id}
                 type="button"
                 onClick={() => jumpToSection(id)}
+                aria-current={activeSection === id ? "location" : undefined}
                 className={cn(
                   "block w-full rounded-r border-l-2 px-2 py-2 text-left font-mono text-[13px] transition-colors",
                   activeSection === id
