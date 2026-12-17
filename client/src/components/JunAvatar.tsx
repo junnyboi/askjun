@@ -1,5 +1,5 @@
 /**
- * JunAvatar — the single studio portrait used across the site.
+ * JunAvatar — Jun's original Meta bench profile photo used across the site.
  * Served from /avatar as small WebP files; the browser picks the size it needs.
  */
 import { cn } from "@/lib/utils";
