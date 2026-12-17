@@ -16,20 +16,30 @@ export async function downloadCV(e?: React.MouseEvent) {
   analytics.cvDownload();
 
   try {
-    const response = await fetch(CV_URL, { method: "HEAD" });
+    // Bypass local HTTP cache (the CDN sets long max-age on /assets/*) so
+    // returning visitors always receive the latest published CV PDF.
+    const response = await fetch(CV_URL, { cache: "reload" });
 
     if (!response.ok || !response.headers.get("content-type")?.includes("pdf")) {
       showFailureToast();
       return;
     }
 
-    // File is valid — trigger the download
+    const blob = await response.blob();
+    if (blob.size === 0) {
+      showFailureToast();
+      return;
+    }
+
+    // Trigger the download from the freshly fetched PDF bytes
+    const objectUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.href = CV_URL;
+    link.href = objectUrl;
     link.download = CV_FILENAME;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
   } catch {
     showFailureToast();
   }

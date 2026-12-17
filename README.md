@@ -1,6 +1,6 @@
 # askJun — AI-Native Portfolio
 
-> **Chat with an AI agent trained on Jun's entire career.** Ask it anything — it doesn't bite.
+> **Chat with an AI agent trained on Jun Boh's career.** Ask it anything — it doesn't bite.
 
 **Live:** [askjun.org](https://askjun.org) | **Source:** [github.com/junnyboi/askjun](https://github.com/junnyboi/askjun)
 
@@ -8,36 +8,35 @@
 
 ## What is askJun?
 
-askJun is a chat-first AI portfolio where recruiters and hiring managers converse with an AI agent trained on Jun Boh's 7+ years of software engineering experience at Meta, HoYoverse, TikTok, Instawork, and Bank of Singapore. Instead of reading a static resume, visitors ask questions and receive context-aware responses grounded in real career data.
+askJun is a chat-first AI portfolio for **Jun Boh (Boh Ze Jun)**, **Fullstack AI Agent Engineer** (*Production LLM Systems & Embedded Product Delivery*), based in Singapore. Recruiters and hiring managers converse with an AI agent grounded in 7+ years of production delivery across **Meta / Manus AI**, **Instawork**, **HoYoverse**, **TikTok / ByteDance**, **Bank of Singapore**, and **DBS Bank**.
 
-The site also features a dedicated portfolio page showcasing 19 projects across productivity apps, game development, e-commerce, and creative web experiences.
+Alongside the conversational interface, `/portfolio` provides a scannable dossier covering experience, three-pillar technical skills (**AI & LLM Agent Systems**, **Full-Stack & Production Engineering**, **Forward Deployed Engineering**), featured projects, game development, side projects, education, awards, and speaking.
 
 ---
 
 ## Architecture
 
-![System Architecture](/manus-storage/system-architecture_d9ea7119.png)
-
-A single Node.js process (Express 4 + tRPC 11) serves both the React 19 SPA and the API. No microservices, no separate frontend server — one deployment unit.
+A single Node.js process (Express 4 + tRPC 11) serves both the React 19 SPA and the backend API.
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 19, TypeScript, Tailwind CSS 4, Framer Motion, Wouter |
-| Backend | Express 4, tRPC 11, Drizzle ORM |
-| AI | GPT-4.1-mini (OpenAI) |
-| Database | MySQL/TiDB |
+| Frontend | React 19, TypeScript, Tailwind CSS 4, Framer Motion, Wouter, Streamdown |
+| Backend | Express 4 (`/api/chat/stream` SSE), tRPC 11 (`chat`, `track`, `admin`), Drizzle ORM |
+| Knowledge & RAG | Hybrid keyword router + `server/knowledge/*.md` (21 files copied into `dist/knowledge/` at build time) |
+| Database | MySQL / TiDB |
+| Testing | Vitest (33 server unit tests) + Playwright Python E2E suite (`tests/e2e/`, 78 tests across Chromium, WebKit & Firefox) |
 | Build | Vite 7 + esbuild |
 
 ---
 
 ## Features
 
-- **AI Chat Interface** — Chat-first landing page powered by GPT-4 with streaming simulation, follow-up chips, and contextual responses
-- **Portfolio Page** — 7 featured projects, 8 game dev projects, 4 side projects with thumbnails, GitHub links, and live demo badges
-- **Admin Dashboard** — Password-protected analytics with visitor tracking, top questions, event log, date range filters, and traffic chart
-- **Nothing Design** — Industrial minimalism with monochrome palette, Space Grotesk/Inter/Space Mono typography, and light/dark mode
-- **Mobile Optimized** — Horizontal scrollable tab bar, responsive grid, back-to-top FAB
-- **SEO** — JSON-LD Person schema, canonical URL, Open Graph social card
+- **Split Dossier Home (`/`):** Permanent desktop dossier (portrait with click-to-enlarge Meta bench lightbox, 4 clickable headline metrics, 6-employer timeline, cache-bypassing 1-page CV PDF download, contact links) paired with a 720px streaming chat pane.
+- **Real-Time SSE Chat & Guardrails:** Token-by-token streaming with Stop, in-place Regenerate, Copy, Share, New chat confirmation, contextual follow-up chips, 4 interactive Generative UI cards (`✦ Career timeline`, `✦ Tech stack`, `✦ Key metrics`, `✦ Education`), safe Markdown rendering (no raw HTML), prompt-injection/off-topic/hallucination guards, and per-visitor + site-wide rate limiting (`server/chatRateLimit.ts`).
+- **Portfolio Page (`/portfolio`):** Deterministic scroll-spy Contents rail, collapsible sections with deferred smooth jumps, expandable role bullets (`Show all`), three-pillar skills grid, and verified public links.
+- **Admin Dashboard (`/admin`):** Locked by default until `ADMIN_PASSWORD` is configured via environment secret; displays visitor analytics, top questions, event breakdown, and date-range filters.
+- **Nothing-Inspired Design System:** Crisp monochrome palette with `#E60000` (light) / `#FF4D4D` (dark) signature red accent, Space Grotesk / Inter / Space Mono typography, persistent font-scale toggle (`Aa`), light/dark mode, and custom 404 page.
+- **SEO & Social Sharing:** JSON-LD `Person` schema, per-route `<title>`, custom `/sitemap.xml` (public routes only), `robots.txt`, and `/og-card.jpg` (`1200×675` JPEG).
 
 ---
 
@@ -47,13 +46,19 @@ A single Node.js process (Express 4 + tRPC 11) serves both the React 19 SPA and 
 git clone https://github.com/junnyboi/askjun.git
 cd askjun && pnpm install
 
-# Create .env with SUPABASE_DATABASE_URL (or DATABASE_URL) + LLM_API_KEY + JWT_SECRET
-pnpm db:push    # Run database migrations
-pnpm build      # Build frontend + backend
+# Configure DATABASE_URL, LLM_API_URL, LLM_API_KEY, and ADMIN_PASSWORD
+pnpm check      # TypeScript type-check
+pnpm test       # Run Vitest unit tests
+pnpm build      # Build client + server and copy server/knowledge/*.md to dist/knowledge
 pnpm start      # Start production server
 ```
 
-See [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) for full self-hosting instructions.
+### Running the E2E Suite
+
+```bash
+pnpm build
+python3 tests/e2e/run.py --managed . --port 3200 --browsers chromium --groups ui,api,static
+```
 
 ---
 
@@ -61,44 +66,43 @@ See [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) for full self-hosting
 
 | Document | Description |
 |----------|-------------|
-| [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) | Complete self-hosting guide with architecture diagrams |
-| [docs/INTERVIEW_SCRIPT.md](./docs/INTERVIEW_SCRIPT.md) | 10-15 minute presentation script for system design interviews |
-| [docs/ARCHITECTURE_AND_SELF_HOSTING.md](./docs/ARCHITECTURE_AND_SELF_HOSTING.md) | Detailed architecture reference |
-| [docs/diagrams/](./docs/diagrams/) | GPT Image 2 architecture diagrams |
+| [docs/E2E_TEST_REPORT.md](./docs/E2E_TEST_REPORT.md) | Full E2E test report (before/after matrix, 20 fixes, open decisions) |
+| [docs/REDESIGN_PROPOSALS.md](./docs/REDESIGN_PROPOSALS.md) | Direction B (Split Dossier) redesign audit and specification |
+| [docs/DEPLOYMENT_GUIDE.md](./docs/DEPLOYMENT_GUIDE.md) | Self-hosting and deployment guide |
+| [docs/ARCHITECTURE_AND_SELF_HOSTING.md](./docs/ARCHITECTURE_AND_SELF_HOSTING.md) | Architecture reference |
+| [docs/INTERVIEW_SCRIPT.md](./docs/INTERVIEW_SCRIPT.md) | System design interview walkthrough |
 
 ---
 
 ## Project Structure
 
-```
-client/src/
-  pages/Home.tsx        → Chat-first landing page
-  pages/Portfolio.tsx   → Project showcase with sidebar nav
-  pages/Admin.tsx       → Password-protected analytics dashboard
-  data/portfolio.ts     → All CV/project data
-  data/chatEngine.ts    → Client-side fallback chat engine
-  lib/analytics.ts      → Dual analytics (Umami + DB)
+```text
+client/
+  public/
+    assets/JunBoh-CV-2026.pdf      → Updated 1-page A4 CV PDF
+    avatar/jun-{96,320,640,960}.webp → Face-cropped thumbnails + full-bench lightbox
+    og-card.jpg                    → 1200×675 Open Graph social share card
+    sitemap.xml, robots.txt        → Public search engine metadata
+  src/
+    pages/{Home,Portfolio,Admin,NotFound}.tsx
+    components/{DossierPane,EmployerTimeline,JunAvatar,DownloadCVLink}.tsx
+    components/chat/               → Streaming message view, safe ChatMarkdown, top bar
+    components/generative/         → Interactive Career, Tech Stack, Metrics & Education cards
+    components/portfolio/          → Collapsible sections, project & experience cards
+    hooks/{useChatEngine,usePageTitle}.ts
+    data/{portfolio,projects,followUps,chatEngine}.ts
+    lib/{downloadCV,analytics,clipboard}.ts
 
 server/
-  routers.ts            → tRPC procedures (chat, track, admin)
-  knowledge.ts          → AI system prompt + knowledge base (~8K tokens)
-  db.ts                 → Database helpers (Drizzle ORM)
-  _core/                → Framework plumbing (Express, OAuth, LLM, storage)
+  chatStream.ts                    → SSE streaming endpoint + output guardrails
+  chatMessages.ts                  → Strict turn validation shared across endpoints
+  chatRateLimit.ts                 → Per-visitor + site-wide model-call limiter
+  routers.ts                       → tRPC procedures (chat, track, admin)
+  knowledge/                       → 21 Markdown knowledge files + hybrid router + tests
+  _core/                           → Express bootstrap, clientIp resolution, env, Vite
 
-docs/
-  DEPLOYMENT_GUIDE.md   → Self-hosting instructions
-  INTERVIEW_SCRIPT.md   → System design interview walkthrough
-  diagrams/             → Architecture diagrams (GPT Image 2)
+tests/e2e/                         → Playwright E2E harness, specs (78 tests), CLI runner
 ```
-
----
-
-## Cost
-
-- **VPS:** ~$5-10/month
-- **Database:** ~$0-5/month (free tier available)
-- **OpenAI API:** ~$0.005/chat message
-- **Total:** ~$5-15/month
 
 ---
 
